@@ -15,3 +15,21 @@ else {
     welcomeUser.textContent = "Welcome, Guest";
 }
 
+let itemName = localStorage.getItem("name: ");
+let itemPrice = localStorage.getItem("price: ");
+
+if(itemName && itemPrice){
+    let cartItem = document.createElement("div");
+    cartItem.textContent = itemName + " - " + itemPrice;
+    document.body.appendChild(cartItem);
+}   
+
+checkoutBtn.addEventListener("click",function(){
+    if(loggedInUser){
+        window.location.href = "checkout.html";
+    }
+    else {
+        alert("Please log in to proceed to checkout.");
+        window.location.href = "login.html";
+    }
+});

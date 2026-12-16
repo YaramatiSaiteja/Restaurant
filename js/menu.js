@@ -24,6 +24,8 @@ addtoCart.addEventListener("click",function(){
     let itemName = this.getAttribute("data-name");
     let itemPrice = this.getAttribute("data-price");
     console.log("Added to cart: " + itemName + " - " + itemPrice);
+    localStorage.setItem("name: ",itemName);
+    localStorage.setItem("price: ",itemPrice);
 });
 
 
