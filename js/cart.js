@@ -13,6 +13,8 @@ let subtotalElement = document.getElementById("subtotal");
 let deliveryFeeElement = document.getElementById("deliveryFee");
 let totalElement = document.getElementById("total");
 
+let deliveryFee = 40;
+
 
 // Welcome User
 if (loggedInUser) {
@@ -33,69 +35,69 @@ logoutBtn.addEventListener("click", function() {
 // Retrieve Cart
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-let subtotal = 0;
-let deliveryFee = 40;
 
+// Display Cart
+function displayCart() {
 
-// Check Empty Cart
-if (cart.length === 0) {
+    cartItems.innerHTML = "";
 
-    emptyCart.classList.remove("d-none");
-    orderSummary.classList.add("d-none");
+    let subtotal = 0;
 
-    checkoutBtn.disabled = true;
+    // Check Empty Cart
+    if (cart.length === 0) {
 
-}
-else {
+        emptyCart.classList.remove("d-none");
+        orderSummary.classList.add("d-none");
+
+        checkoutBtn.disabled = true;
+
+        return;
+    }
 
     emptyCart.classList.add("d-none");
     orderSummary.classList.remove("d-none");
 
+
     // Display Cart Items
     cart.forEach(function(item, index) {
 
-        // Main Card
         let cartItem = document.createElement("div");
-        cartItem.classList.add("cart-card", "card");
+        cartItem.classList.add("cart-item-card");
 
-        // Card Body
-        let cardBody = document.createElement("div");
-        cardBody.classList.add("card-body");
-
-        // Item Name
         let itemName = document.createElement("h5");
-        itemName.classList.add("item-name");
         itemName.textContent = item.name;
 
-        // Item Price
-        let itemPrice = document.createElement("p");
-        itemPrice.classList.add("item-price");
-        itemPrice.textContent = "₹" + item.price;
+        let itemDetails = document.createElement("p");
+        itemDetails.textContent =
+            "₹" + item.price + " · Quantity: " + item.quantity;
 
-        // Item Quantity
-        let itemQuantity = document.createElement("p");
-        itemQuantity.classList.add("item-quantity");
-        itemQuantity.textContent = "Quantity: " + item.quantity;
-
-        // Item Total
         let itemTotal = document.createElement("h6");
-        itemTotal.classList.add("item-total");
-
         itemTotal.textContent =
-            "Item Total: ₹" + (item.price * item.quantity).toFixed(2);
+            "Item Total: ₹" +
+            (item.price * item.quantity).toFixed(2);
 
-        // Append Elements
-        cardBody.appendChild(itemName);
-        cardBody.appendChild(itemPrice);
-        cardBody.appendChild(itemQuantity);
-        cardBody.appendChild(itemTotal);
+        // Remove Button
+        let removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.classList.add("remove-item-btn");
 
-        cartItem.appendChild(cardBody);
+        removeBtn.addEventListener("click", function() {
 
-        // IMPORTANT: Append inside cartItems
+            cart.splice(index, 1);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+
+        });
+
+        cartItem.appendChild(itemName);
+        cartItem.appendChild(itemDetails);
+        cartItem.appendChild(itemTotal);
+        cartItem.appendChild(removeBtn);
+
         cartItems.appendChild(cartItem);
 
-        // Calculate Subtotal
         subtotal += Number(item.price) * Number(item.quantity);
 
     });
@@ -108,7 +110,8 @@ else {
     // Display Summary
     subtotalElement.textContent = "₹" + subtotal.toFixed(2);
 
-    deliveryFeeElement.textContent = "₹" + deliveryFee.toFixed(2);
+    deliveryFeeElement.textContent =
+        "₹" + deliveryFee.toFixed(2);
 
     totalElement.textContent = "₹" + total.toFixed(2);
 
@@ -117,8 +120,16 @@ else {
 }
 
 
+// Initial Display
+displayCart();
+
+
 // Checkout
 checkoutBtn.addEventListener("click", function() {
+
+    if (cart.length === 0) {
+        return;
+    }
 
     if (loggedInUser) {
 
