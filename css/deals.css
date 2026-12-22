@@ -10,40 +10,58 @@ body {
 }
 
 /* Navbar */
+/* Navbar */
+
 .shopease-navbar {
-    padding: 14px 7%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 14px 30px !important;
     min-height: 72px;
-    background: #171717 !important;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    background-color: #171717 !important;
+    position: relative;
+    z-index: 10;
 }
 
-.navbar-brand {
+.shopease-navbar .navbar-brand {
     font-size: 27px;
     letter-spacing: -1px;
+    margin-right: auto;
 }
 
 .brand-accent {
     color: #ffad42;
 }
 
+.shopease-navbar .navbar-collapse {
+    flex-grow: 1;
+    justify-content: flex-end;
+}
+
+.shopease-navbar .navbar-nav {
+    margin-left: auto !important;
+    display: flex;
+    align-items: center;
+}
+
 .shopease-navbar .nav-link {
-    margin-left: 20px;
     color: #f5f5f5 !important;
     font-size: 15px;
+    margin-left: 20px;
     transition: color 0.2s ease;
 }
 
-.shopease-navbar .nav-link:hover,
-.shopease-navbar .nav-link.active {
+.shopease-navbar .nav-link:hover {
     color: #ffad42 !important;
 }
 
 .cart-link {
-    padding: 8px 18px !important;
     border: 1px solid #ffad42;
     border-radius: 25px;
+    padding: 8px 18px !important;
 }
 
 /* Deals Hero */

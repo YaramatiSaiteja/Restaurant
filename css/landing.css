@@ -9,21 +9,41 @@ body {
 }
 
 /* Navbar */
+/* Navbar */
+
 .shopease-navbar {
-    padding: 14px 7%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 14px 30px !important;
     min-height: 72px;
     background-color: #171717 !important;
     position: relative;
     z-index: 10;
 }
 
-.navbar-brand {
+.shopease-navbar .navbar-brand {
     font-size: 27px;
     letter-spacing: -1px;
+    margin-right: auto;
 }
 
 .brand-accent {
     color: #ffad42;
+}
+
+.shopease-navbar .navbar-collapse {
+    flex-grow: 1;
+    justify-content: flex-end;
+}
+
+.shopease-navbar .navbar-nav {
+    margin-left: auto !important;
+    display: flex;
+    align-items: center;
 }
 
 .shopease-navbar .nav-link {
