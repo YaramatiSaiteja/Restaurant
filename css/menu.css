@@ -15,7 +15,7 @@ body {
 }
 
 /* Navbar */
-/* Navbar */
+
 
 .shopease-navbar {
     display: flex;
@@ -74,7 +74,7 @@ body {
     padding: 55px 0;
     background: linear-gradient(110deg, #211811, #4c3320);
     color: #fff;
-}
+}   
 
 .menu-tag,
 .category-eyebrow {
